@@ -194,7 +194,8 @@ theorem lemmaW_a {l k m R g_beta : ℕ} [NeZero l] {M S : Finset ℕ}
   linarith
 
 /-- **Complete Lemma W (`lemmaW_complete`, companion paper Lemma 16, eq. `(W0)` and parts (a), (b))**:
-Single-declaration conjunction of eq. `(W0)` (exact cardinality `t = |M| - |O| - R`, divisibility,
+Single-declaration conjunction of eq. `(W0)` (truncated natural-number cardinality
+`t = max(0, |M| - |O| - R)` written `M.card - O.card - R` in `ℕ`, divisibility,
 and logarithmic inequality), part `(a)` (`lemmaW_a`), and part `(b)` (`lemmaW_b_analytic`). -/
 theorem lemmaW_complete {l k m R : ℕ} [NeZero l] {M S : Finset ℕ}
     (hl : 3 ≤ l) (hk : 2 ≤ k) (hm : k ^ l < m)

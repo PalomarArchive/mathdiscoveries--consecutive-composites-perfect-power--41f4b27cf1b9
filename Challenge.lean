@@ -22,10 +22,11 @@ composite integers in `[a, b]`, composite blocks (`a < b`, both endpoints compos
 `l`-th powers, interior-rough-deleted windows, prime-exponent classes `classMod`, signed
 combination balls `ballCount` / `beta` / `nu`, `B_h`-sets, the five upstream reductions
 `Phase45BaseHyp`, and the 7-theorem published literature interface `AtomicLiteratureHyp`, together
-with 18 compared statements covering all 7 of 7 main results and all 8 of 8 proved abstract claims
+with 19 compared statements covering all 7 of 7 main results and all 8 of 8 proved abstract claims
 of the companion paper (all 16 proved claims in the companion paper Draft 2 trust boundary directly
 compared, plus the interval form of Theorem 1 combining Corollary 4 and Proposition 7 and the
-explicit 4-element sharpness witness `{0, e_0, e_1, e_2}` for Theorem 9).
+explicit 4-element sharpness witness `{0, e_0, e_1, e_2}` for Theorem 9, and the named
+Proposition 10 counterexample `bajnokA = {0, 1, 4} ⊆ ZMod 13` with its facts).
 
 Scope, stated plainly:
 
@@ -41,13 +42,14 @@ Scope, stated plainly:
   (`exact.c` on `6 ≤ k ≤ 23`, `geom.c` on `24 ≤ k ≤ 54`, `count_bound.py` on `55 ≤ k ≤ 99,999`,
   `size_bound.py` `l = 4` on `2,185 ≤ k ≤ 99,999`, and `size_bound.py` odd `l ≥ 5` on
   `319 ≤ k ≤ 99,999`) as well as all original algebraic, combinatorial, prime-gap, and analytic
-  tail proofs are discharged inside Lean 4's pure kernel (`0 sorry`, `0 native_decide`, standard
-  axioms only).
+  tail proofs are discharged in `Solution.lean` and `ConsecutiveComposites/*.lean` outside
+  `Challenge.lean` inside Lean 4's pure kernel (`0 sorry`, `0 native_decide`, standard axioms
+  only).
 * `theorem5_unique_composite_power_from_phase45` and `theorem5_interval_endpoints_from_phase45`
   retain the earlier conditional reduction interface parameterized by `Phase45BaseHyp` (which is
   now itself proved from `AtomicLiteratureHyp` via `phase45BaseHyp_of_literature`).
-* The remaining 13 compared statements carry no external hypothesis at all.
-* This file contains the 18 expected Palomar challenge statement `sorry` placeholders; the
+* The remaining 14 compared statements carry no external hypothesis at all.
+* This file contains the 19 expected Palomar challenge statement `sorry` placeholders; the
   proof-bearing files (`Solution.lean` and `ConsecutiveComposites/*.lean`) contain zero `sorry`.
 * The square case `l = 2` is not claimed (`witness_14_21_square` exhibits `5040 ^ 2`).
 -/
@@ -85,6 +87,12 @@ def IsRoughDeletedPowerWindow (l m k : ℕ) (T : Finset ℕ) : Prop :=
   T ⊆ Finset.Icc (m + 1) (m + k - 2) ∧
   (∀ t ∈ T, ∀ p, Nat.Prime p → p < k → ¬ (p ∣ t)) ∧
   IsPerfectPower l (∏ x ∈ Finset.Icc m (m + k - 1) \ T, x)
+
+/-- Open problem (companion paper, Conjecture "Rough-deleted windows of every span", case
+`l = 3`, `k ≥ 4`): no window `[a, a + k - 1]` with `a > k ^ 3` and a rough deleted interior
+subset `T` has a perfect-cube product of its remaining members. -/
+def CubeRoughWindowConjecture : Prop :=
+  ∀ a k : ℕ, ∀ T : Finset ℕ, 4 ≤ k → k ^ 3 < a → ¬ IsRoughDeletedPowerWindow 3 a k T
 
 /-- Sorted `List` of all primes strictly below `k`. -/
 def primesBelow (k : ℕ) : List ℕ :=
@@ -406,6 +414,22 @@ theorem bajnok_thm_C8_refuted :
       2 * 13 - 2 < A.card ^ 3 := by
   sorry
 
+/-- The Proposition 10 counterexample named in the companion paper: `A = {0, 1, 4} ⊆ ZMod 13`. -/
+def bajnokA : Finset (ZMod 13) := {0, 1, 4}
+
+/-- Companion paper Proposition 10 for the named set `A = {0, 1, 4} ⊆ ZMod 13`: `A` is a
+`B_3`-set with `|A| = 3`, `|2A - A| = 12`, `|A - A| = 7`, `A - A ⊆ 2A - A` (so the two are not
+disjoint), `|2A - A| + |A - A| > 13`, and `|A| ^ 3 > 2 * 13 - 2`. -/
+theorem bajnokA_refutes_thm_C8 :
+    IsBhSet 3 bajnokA ∧
+      bajnokA.card = 3 ∧
+      (twoASubA bajnokA).card = 12 ∧
+      (diffSet bajnokA).card = 7 ∧
+      diffSet bajnokA ⊆ twoASubA bajnokA ∧
+      13 < (twoASubA bajnokA).card + (diffSet bajnokA).card ∧
+      2 * 13 - 2 < bajnokA.card ^ 3 := by
+  sorry
+
 
 /-- Companion paper Lemma 15 (`lemmaK_complete`, collision bounds parts (a), (b), and (c)):
 for `l ≥ 3, k ≥ 2, m > k ^ l`, a rough window subset `M ⊆ [m, m + k - 1]`, and any finite set `S`,
@@ -432,7 +456,8 @@ theorem lemmaK_complete {l k m : ℕ} [NeZero l] {M S : Finset ℕ}
   sorry
 
 /-- Companion paper Lemma 16 (`lemmaW_complete`, size-weighted inequality eq. `(W0)` and parts (a), (b)):
-single-declaration conjunction of eq. `(W0)` (exact cardinality `t = |M| - |O| - R`, divisibility,
+single-declaration conjunction of eq. `(W0)` (truncated natural-number cardinality
+`t = max(0, |M| - |O| - R)` written `M.card - O.card - R` in `ℕ`, divisibility,
 and logarithmic inequality), part `(a)`, and analytic tail part `(b)`. -/
 theorem lemmaW_complete {l k m R : ℕ} [NeZero l] {M S : Finset ℕ}
     (hl : 3 ≤ l) (hk : 2 ≤ k) (hm : k ^ l < m)

@@ -7,7 +7,7 @@ project:
     The product of two or more consecutive composite integers is a perfect
     l-th power with l >= 3 uniquely for 4 * 6 * 8 * 9 = 12^3. This pure-kernel
     Lean 4 + Mathlib formalization verifies all 7 of 7 main results and all
-    8 of 8 proved abstract claims across 18 compared statements with zero
+    8 of 8 proved abstract claims across 19 compared statements with zero
     external compute certificates. Theorem 1 (with its interval form) and
     Proposition 7 depend explicitly on AtomicLiteratureHyp, bundling seven
     published analytic and Diophantine theorems not yet in Mathlib; Theorem 3
@@ -15,7 +15,7 @@ project:
     Proposition 7; the remaining 13 compared statements—including the
     10,658-pair finite box, signed-combination packing, the sharp B_3 bound
     in (Z/4Z)^3, the Bajnok (2017) Theorem C.8 counterexample in Z/13Z, and
-    Lemmas 15–17—are hypothesis-free. The square case l = 2 remains open. AI systems built and directed by Tyler B. Hughes generated and
+    Lemmas 15–17—are hypothesis-free. The square case l = 2 remains open. AI systems generated and
     checked this work. No human mathematician has yet refereed the proof. The
     companion paper and verification archive are available at
     https://mathdiscoveries.org/results/consecutive-composites-perfect-power.
@@ -34,7 +34,6 @@ classification:
     - "11A41"
     - "11B75"
     - "11Y50"
-    - "68V20"
 
 sources:
   - title: "Products of Consecutive Composite Integers as Perfect l-th Powers (l >= 3): Uniquely 4 * 6 * 8 * 9 = 12^3"
@@ -46,13 +45,14 @@ sources:
     relationship: "formalizes"
     author_endorsement: "participated"
     note: >-
-      The companion paper (Draft 2). It states and proves in writing every
+      The companion paper (version 2). It states and proves in writing every
       compared statement of this package, and this formalization verifies all
       7 of 7 main results (Theorem 1, Theorem 3, Theorem 5, Proposition 7,
       Theorem 8, Theorem 9, Proposition 10) and 8 of 8 proved abstract claims
-      (all 16 proved claims in Draft 2's trust boundary directly compared in
+      (all 16 proved claims in version 2's trust boundary directly compared in
       comparator.json, plus the interval form combining Corollary 4 and
-      Proposition 7 and the Theorem 9 sharpness witness, giving 18 compared
+      Proposition 7, the Theorem 9 sharpness witness, and the named
+      Proposition 10 set bajnokA = {0, 1, 4}, giving 19 compared
       statements and 385 audited public theorems and lemmas in
       ConsecutiveComposites). Theorem 1
       (theorem1_unique_composite_power_from_literature), its interval form
@@ -60,7 +60,7 @@ sources:
       (phase45BaseHyp_of_literature) depend explicitly on AtomicLiteratureHyp
       (7 published analytic/Diophantine theorems not yet in Mathlib) with zero
       external compute certificates; two open conjectures (Conjectures 18 and
-      19) remain open. AI systems built and directed by Tyler B. Hughes
+      19) remain open. AI systems
       generated and checked this work. No human mathematician has yet refereed
       the proof.
   - title: "The product of consecutive integers is never a power"
@@ -134,7 +134,7 @@ sources:
     note: >-
       Full text read. Corollary 2 already lists 4 * 6 * 8 * 9 = 12^3 among
       perfect powers with two omitted terms from consecutive integers;
-      witness_4_9_cube independently verifies that cube identity and its
+      witness_4_9_cube proves in Lean that cube identity and its
       non-l-th-power property for l >= 4. Corollary 2 is the
       saradha_shorey_2008_cor2 field of AtomicLiteratureHyp, and the
       one-omission list on p. 650 is the saradha_shorey_one_omitted field;
@@ -151,7 +151,7 @@ sources:
     note: >-
       Full text read. Equation (11) already lists
       14 * 15 * 16 * 18 * 20 * 21 = 5040^2 among squares with two omitted terms
-      from consecutive integers; witness_14_21_square independently verifies
+      from consecutive integers; witness_14_21_square proves in Lean
       that square identity and its non-l-th-power property for l >= 3.
   - title: "Products of consecutive integers"
     authors:
@@ -332,26 +332,6 @@ sources:
       [a, b] with 3 <= k <= 38 and b <= 500 (e.g., [24, 28]; the sole cube
       composite block [4, 9] contains interior primes 5 and 7) yields subcases
       independently excluded by unique_composite_power_le_500.
-  - title: "Powers from products of terms in progressions with gaps"
-    authors:
-      - "M. A. Bennett"
-    id: "https://doi.org/10.4064/aa220811-13-9"
-    type: "paper"
-    location: "Acta Arith. 210 (2023), 205-222"
-    relationship: "independently-proves"
-    author_endorsement: "not-contacted"
-    note: >-
-      Public IMPAN abstract read verbatim; full text paywalled and unavailable
-      (author UBC webpage links a different PDF) [to check]; no unread internal
-      theorem number is claimed. The public
-      IMPAN abstract states that Bennett finds all perfect l-th powers
-      expressible as a product of k - 1 terms from a nontrivial coprime k-term
-      arithmetic progression for 5 <= k <= 8 and prime l >= 3 (Pratt 2025,
-      p. 2 separately notes missed cubic solutions). Specializing to common
-      difference 1, positive composite blocks [a, b] with one omitted interior
-      prime, 5 <= k <= 8, prime l >= 3 (e.g., q = 5 on [8, 12] with 11
-      omitted), and b <= 500 gives subcases independently excluded by
-      unique_composite_power_le_500.
   - title: "On perfect powers in products with terms from arithmetic progressions"
     authors:
       - "N. Saradha"
@@ -439,24 +419,10 @@ sources:
     relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
-      Full text read (50 pp.). Section 3 quotes the explicit Brun-Titchmarsh
-      bound pi(x + y) - pi(x) <= 2y / log y for x, y >= 2 from Montgomery and
-      Vaughan (1973), which appears as an explicit field of AtomicLiteratureHyp,
-      not proved in Lean.
-  - title: "The large sieve"
-    authors:
-      - "H. L. Montgomery"
-      - "R. C. Vaughan"
-    id: "https://doi.org/10.1112/S0025579300004708"
-    type: "paper"
-    location: "Mathematika 20 (1973), 119-134"
-    relationship: "background"
-    author_endorsement: "not-contacted"
-    note: >-
-      Unread [to check]; explicit Brun-Titchmarsh bound pi(x + y) - pi(x) <=
-      2y / log y (x, y >= 2) quoted from Heath-Brown (2002, arXiv:math/0209360,
-      Section 3) and assumed as the montgomery_vaughan_1973 field of
-      AtomicLiteratureHyp, not proved in Lean.
+      Full text read (50 pp.). Section 3 gives the explicit Brun-Titchmarsh
+      bound pi(x + y) - pi(x) <= 2y / log y for x, y >= 2 (citing Montgomery
+      and Vaughan 1973), which appears as the montgomery_vaughan_1973 field of
+      AtomicLiteratureHyp and is not proved in Lean.
   - title: "OEIS A036691: Compositorial numbers"
     authors:
       - "OEIS Foundation Inc."
@@ -466,6 +432,43 @@ sources:
     relationship: "background"
     author_endorsement: "not-contacted"
     note: "4 * 6 * 8 * 9 = 1728 is the fourth compositorial number a(4)."
+  - title: "Almost perfect powers in products of consecutive integers"
+    authors:
+      - "K. Győry"
+      - "Á. Pintér"
+    id: "https://doi.org/10.1007/s00605-004-0278-8"
+    type: "paper"
+    location: "Monatsh. Math. 145 (2005), Zbl 1096.11014"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Related background work logged in prior-work search (paywalled full text unread; zbMATH metadata and abstract consulted); studies products of consecutive integers without omitting interior primes."
+  - title: "More variants of Erdős–Selfridge superelliptic curves and their rational points"
+    authors:
+      - "N. Saradha"
+    id: "https://doi.org/10.1007/s13226-019-0328-5"
+    type: "paper"
+    location: "Indian J. Pure Appl. Math. (2019)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Related background work logged in prior-work search (paywalled full text unread; bibliographic metadata and snippet consulted); studies superelliptic curves with omitted indices."
+  - title: "Powers from products of terms in progressions with gaps"
+    authors:
+      - "M. A. Bennett"
+    id: "https://doi.org/10.4064/aa220811-13-9"
+    type: "paper"
+    location: "Acta Arith. (2023), Zbl 1564.11031"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Related background work logged in prior-work search (paywalled full text unread; zbMATH metadata and abstract consulted); treats one omitted term for 5 <= k <= 8 rather than arbitrary-span composite blocks."
+  - title: "Perfect Powers — An Ode to Erdős"
+    authors:
+      - "Saradha Natarajan"
+    id: "https://doi.org/10.1007/978-981-96-2599-4"
+    type: "book"
+    location: "Infosys Science Foundation Series, Springer (2025)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Related monograph by N. Saradha (S. Natarajan) logged in prior-work search (paywalled full text unread; bibliographic metadata and snippet consulted); surveys Erdős–Selfridge and Saradha–Shorey perfect-power problems including omitted-term products."
 
 related_formalizations: []
 
@@ -473,12 +476,13 @@ status:
   scope: >-
     Pure-kernel formalization of all original mathematical proofs and
     computations in the companion paper (7 of 7 main results, 8 of 8 proved
-    abstract claims, and all 16 of 16 proved claims in Draft 2's trust
+    abstract claims, and all 16 of 16 proved claims in version 2's trust
     boundary directly compared in comparator.json, plus the interval form of
-    Theorem 1 and the Theorem 9 sharpness witness = 18 compared statements;
-    Draft 1's Proposition 20 on archived script outputs is superseded; 385
+    Theorem 1, the Theorem 9 sharpness witness, and the named Proposition 10
+    set bajnokA = {0, 1, 4} = 19 compared statements;
+    version 1's Proposition 20 on archived script outputs is superseded; 385
     audited public theorems and lemmas in ConsecutiveComposites; zero sorry
-    in Solution.lean and ConsecutiveComposites/, with the 18 expected
+    in Solution.lean and ConsecutiveComposites/, with the 19 expected
     statement placeholders in Challenge.lean; zero native_decide; standard
     axioms only; zero external compute certificates). Without any external
     hypothesis, Lean proves the entire 10,658-pair finite box (Theorem 5 and
@@ -497,7 +501,7 @@ status:
     the fourth-power spans 2185 <= k <= 18499, and the odd-exponent (l >= 5)
     spans 319 <= k <= 3199. These are internal steps of the conditional
     phase45BaseHyp_of_literature proof, not separately compared statements;
-    the remaining spans of count_bound.py and size_bound.py (cubes k >= 4200,
+    the remaining spans of the count-bound and size-bound scripts (cubes k >= 4200,
     l = 4 k >= 18500, odd l >= 5 k >= 3200) are excluded by analytic tails
     that use Dusart 2010 Theorem 6.9 (and, for k >= 100000, explicit
     Brun-Titchmarsh) from AtomicLiteratureHyp.
@@ -516,33 +520,28 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI systems built and directed by Tyler B. Hughes"
-      tool_setup: >-
-        AI systems built and directed by Tyler B. Hughes derived the
-        combinatorial arguments, built the pure-kernel Lean 4 + Mathlib library,
-        and checked statement fidelity.
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
-        hardware: "local machine"
-      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+        hardware: "cloud and local machines"
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while mechanical verification was performed by the Lean 4 kernel and Palomar Comparator."
   spend_usd: "not tracked"
-  notes: >-
-    Generated and checked by AI systems built and directed by Tyler B.
-    Hughes. No human mathematician has yet refereed the proof.
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: >-
-    This package compares 18 statements in comparator.json covering all 7 of 7
+    This package compares 19 statements in comparator.json covering all 7 of 7
     main results, all 8 of 8 proved abstract claims, and all 16 of 16 proved
-    claims in Draft 2's trust boundary (including Lemmas 15, 16, and 17 via
+    claims in version 2's trust boundary (including Lemmas 15, 16, and 17 via
     lemmaK_complete, lemmaW_complete, and lemmaC_complete in
     PaperLemmasComplete.lean, plus the interval form of Theorem 1 combining
     Corollary 4 and Proposition 7 and the explicit 4-element sharpness witness
-    b3Set_zmod4_cube_witness_four for Theorem 9; extending Draft 1's 5-of-7 /
-    193-theorem Lean release). Draft 1's Proposition 20 (recording stdout
+    b3Set_zmod4_cube_witness_four for Theorem 9; extending version 1's 5-of-7 /
+    193-theorem Lean release). Version 1's Proposition 20 (recording stdout
     matches of 10 external C/Python scripts) is superseded and removed from
-    Draft 2's trust boundary because every mathematical computation needed for
+    version 2's trust boundary because every mathematical computation needed for
     Proposition 7 and Theorem 1 is now proved inside Lean 4's pure kernel. One
     explicit external-literature boundary remains:
     theorem1_unique_composite_power_from_literature (Theorem 1),
@@ -552,9 +551,8 @@ fidelity:
     the 7 published analytic and Diophantine theorems cited in Section 3.4 and
     not yet in Mathlib (Erdős and Selfridge 1975 Thm 1, Bennett 2004 Thm 1.2,
     Saradha and Shorey one-omitted theorem, Saradha and Shorey 2008 Cor 2,
-    Dusart 2010 Prop 6.8 and Thm 6.9, and explicit Brun-Titchmarsh quoted from
-    Heath-Brown 2002 Sec. 3 / Montgomery and Vaughan 1973, original 1973 paper
-    unread [to check]). Those 7 cited literature results are NOT proved in Lean;
+    Dusart 2010 Prop 6.8 and Thm 6.9, and the explicit Brun-Titchmarsh bound
+    stated in Heath-Brown 2002 Sec. 3, citing Montgomery and Vaughan 1973). Those 7 cited literature results are NOT proved in Lean;
     every original algebraic, combinatorial, prime-gap, analytic-tail, and
     finite computational step (including all five Phase-5 computations) IS
     proved inside Lean 4's pure kernel. Two open conjectures (Conjecture 18 on
@@ -568,13 +566,21 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers:
-    - "AI review agents directed by Tyler B. Hughes"
+    - "AI systems (automated statement-fidelity assessment)"
   notes: >-
-    Audited by AI review agents for statement fidelity and verified locally via
+    An automated statement-fidelity assessment mapped the 18 compared formal
+    Lean statements in Challenge.lean against their informal statements in the
+    companion paper; the pinned
+    ConsecutiveComposites/fidelity.json records the claim-mapping ledger, the
+    hypothesis-satisfiability witness references in ConsecutiveComposites/Sanity.lean, the
+    conditional hypothesis-satisfiability record of lemmaC_complete against the open problem
+    CubeRoughWindowConjecture, the two cited hypotheses AtomicLiteratureHyp and
+    Phase45BaseHyp, and the domain/quantifier footgun signoffs. Mechanical
+    checks:
     lake build, ConsecutiveComposites/Verify.lean (385 audited public theorems
     and lemmas, zero sorry in Solution.lean and ConsecutiveComposites/, zero
     native_decide, standard axioms propext, Quot.sound, Classical.choice only),
-    and local Comparator checks on all 18 compared statements. Palomar's
+    and local Comparator checks on all 19 compared statements. Palomar's
     mechanical verification workflow (.github/workflows/palomar-preflight.yml)
     is configured for public verification. No human mathematician has yet
     refereed the proof.
@@ -586,7 +592,7 @@ alignment:
       lean: "ConsecutiveCompositesChallenge.phase45BaseHyp_of_literature"
       module: "Challenge"
       status: proved
-      note: "Conditional solely on AtomicLiteratureHyp; discharges all five Phase-5 computations (exact.c, geom.c, count_bound.py, size_bound.py l = 4 and odd l >= 5) and all original glue inside Lean 4's pure kernel."
+      note: "Conditional solely on AtomicLiteratureHyp; discharges all five Phase-5 computations (exact.c, geom.c, and the count-bound and size-bound scripts for l = 4 and odd l >= 5) and all original glue inside Lean 4's pure kernel."
     - source: "Companion paper Theorem 1 (global classification from AtomicLiteratureHyp): assuming only AtomicLiteratureHyp, for a composite block [a, b] and l >= 3, compositeProd a b is a perfect l-th power iff a = 4, b = 9, and l = 3"
       lean: "ConsecutiveCompositesChallenge.theorem1_unique_composite_power_from_literature"
       module: "Challenge"
@@ -646,17 +652,22 @@ alignment:
       lean: "ConsecutiveCompositesChallenge.witness_4_9_cube"
       module: "Challenge"
       status: proved
-      note: "No external hypothesis; independently verifies the cube listed by Saradha and Shorey (2008, Corollary 2)."
+      note: "No external hypothesis; proves in Lean the cube identity listed by Saradha and Shorey (2008, Corollary 2)."
     - source: "Companion paper Lemma 13 (square companion): [14, 21] is a composite block with compositeProd 14 21 = 5040^2 and not an l-th power for l >= 3"
       lean: "ConsecutiveCompositesChallenge.witness_14_21_square"
       module: "Challenge"
       status: proved
-      note: "No external hypothesis; independently verifies the square listed by Mukhopadhyay and Shorey (2004, eq. (11)); uniqueness for l = 2 remains open."
+      note: "No external hypothesis; proves in Lean the square identity listed by Mukhopadhyay and Shorey (2004, eq. (11)); uniqueness for l = 2 remains open."
     - source: "Companion paper Proposition 10 (counterexample to Bajnok 2017, arXiv:1705.07444v2, Theorem C.8): there exists a B_3-set A in Z/13Z with |2A - A| + |A - A| > 13 and |A|^3 > 2 * 13 - 2"
       lean: "ConsecutiveCompositesChallenge.bajnok_thm_C8_refuted"
       module: "Challenge"
       status: proved
       note: "No external hypothesis; witnessed by A = {0, 1, 4}; in arXiv:1705.07444v2, cited sections Chapter C (pp. 149-172), Chapter G p. 337 (exhibiting the equivalent set {1, 3, 9} under u -> 2u + 1), and proofs of Theorem B.8 and Propositions C.36, C.50, C.51 (pp. 385-396) were read in full; unrelated chapters and the 2018 CRC Press print edition have not been checked."
+    - source: "Companion paper Proposition 10 for the named set A = {0, 1, 4} in Z/13Z: A is a B_3-set with |A| = 3, |2A - A| = 12, |A - A| = 7, A - A contained in 2A - A, |2A - A| + |A - A| > 13, and |A|^3 > 2 * 13 - 2"
+      lean: "ConsecutiveCompositesChallenge.bajnokA_refutes_thm_C8"
+      module: "Challenge"
+      status: proved
+      note: "No external hypothesis; pins the Proposition 10 witness by name (bajnokA, the explicit Finset {0, 1, 4} in ZMod 13) alongside the existential form bajnok_thm_C8_refuted, including the containment A - A in 2A - A that refutes the disjointness step."
     - source: "Companion paper Lemma 15 (collision bounds parts (a), (b), and (c)): bounds fiber collisions by (l^|S| - 1) / (2J), by 2N via l1BallCount, and gives the cube pairing bound at l = 3"
       lean: "ConsecutiveCompositesChallenge.lemmaK_complete"
       module: "Challenge"

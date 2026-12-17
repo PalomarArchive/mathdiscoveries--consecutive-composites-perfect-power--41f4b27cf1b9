@@ -1777,8 +1777,9 @@ theorem sizeBound_excludes_sound {a b l k : ℕ} (hl : 3 ≤ l) (hblk : IsCompos
 /-! ## 5. Superseded Phase-5 Certificate Interface (All 5 Fields Discharged in `Phase5CubeExactAndZeroCert.lean`) -/
 
 /-- **Deprecated / superseded interface** (retained only for archival compatibility with intermediate
-staging): all five fields are proved inside Lean 4's pure kernel in `Phase5CubeExactAndZeroCert.lean`
-(`irreducibleComputeCertHyp_proved`), so no paper claim binds to `IrreducibleComputeCertHyp`.
+staging): the compared proofs bypass `IrreducibleComputeCertHyp` via pure-kernel finite computations
+and `AtomicLiteratureHyp`-dependent analytic tails in `Phase5CubeExactAndZeroCert.lean`, so no paper
+claim binds to `IrreducibleComputeCertHyp`.
 Use `phase45BaseHyp_of_literature` and `theorem1_unique_composite_power_from_literature` instead. -/
 structure IrreducibleComputeCertHyp : Prop where
   /-- `exact.c`: no cube rough-deleted power window is locally feasible for `6 ≤ k ≤ 23`. -/

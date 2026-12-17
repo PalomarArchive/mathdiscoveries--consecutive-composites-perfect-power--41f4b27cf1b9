@@ -49,6 +49,12 @@ def IsRoughDeletedPowerWindow (l m k : ℕ) (T : Finset ℕ) : Prop :=
   (∀ t ∈ T, ∀ p, Nat.Prime p → p < k → ¬ (p ∣ t)) ∧
   IsPerfectPower l (∏ x ∈ Finset.Icc m (m + k - 1) \ T, x)
 
+/-- Open problem (companion paper, Conjecture "Rough-deleted windows of every span", case
+`l = 3`, `k ≥ 4`): no window `[a, a + k - 1]` with `a > k ^ 3` and a rough deleted interior
+subset `T` has a perfect-cube product of its remaining members. -/
+def CubeRoughWindowConjecture : Prop :=
+  ∀ a k : ℕ, ∀ T : Finset ℕ, 4 ≤ k → k ^ 3 < a → ¬ IsRoughDeletedPowerWindow 3 a k T
+
 /-- Sorted `List` of all primes strictly below `k`. -/
 def primesBelow (k : ℕ) : List ℕ :=
   (List.range k).filter (fun p => decide (Nat.Prime p))
@@ -429,6 +435,28 @@ theorem bajnok_thm_C8_refuted :
       2 * 13 - 2 < A.card ^ 3 :=
   ConsecutiveComposites.bajnok_thm_C8_refuted
 
+/-- The Proposition 10 counterexample named in the companion paper: `A = {0, 1, 4} ⊆ ZMod 13`. -/
+def bajnokA : Finset (ZMod 13) := {0, 1, 4}
+
+/-- Companion paper Proposition 10 for the named set `A = {0, 1, 4} ⊆ ZMod 13`: `A` is a
+`B_3`-set with `|A| = 3`, `|2A - A| = 12`, `|A - A| = 7`, `A - A ⊆ 2A - A` (so the two are not
+disjoint), `|2A - A| + |A - A| > 13`, and `|A| ^ 3 > 2 * 13 - 2`. -/
+theorem bajnokA_refutes_thm_C8 :
+    IsBhSet 3 bajnokA ∧
+      bajnokA.card = 3 ∧
+      (twoASubA bajnokA).card = 12 ∧
+      (diffSet bajnokA).card = 7 ∧
+      diffSet bajnokA ⊆ twoASubA bajnokA ∧
+      13 < (twoASubA bajnokA).card + (diffSet bajnokA).card ∧
+      2 * 13 - 2 < bajnokA.card ^ 3 := by
+  have hA : bajnokA.card = 3 := ConsecutiveComposites.bajnokA_card
+  have h2 : (twoASubA bajnokA).card = 12 := ConsecutiveComposites.bajnokA_twoASubA_card
+  have hd : (diffSet bajnokA).card = 7 := ConsecutiveComposites.bajnokA_diffSet_card
+  refine ⟨ConsecutiveComposites.bajnokA_isB3Set, hA, h2, hd,
+    ConsecutiveComposites.bajnokA_diff_subset_twoASubA, ?_, ?_⟩
+  · rw [h2, hd]; decide
+  · rw [hA]; decide
+
 
 /-- Companion paper Lemma 15 (`lemmaK_complete`, collision bounds parts (a), (b), and (c)):
 for `l ≥ 3, k ≥ 2, m > k ^ l`, a rough window subset `M ⊆ [m, m + k - 1]`, and any finite set `S`,
@@ -455,7 +483,8 @@ theorem lemmaK_complete {l k m : ℕ} [NeZero l] {M S : Finset ℕ}
   ConsecutiveComposites.lemmaK_complete hl hk hm hM hrough
 
 /-- Companion paper Lemma 16 (`lemmaW_complete`, size-weighted inequality eq. `(W0)` and parts (a), (b)):
-single-declaration conjunction of eq. `(W0)` (exact cardinality `t = |M| - |O| - R`, divisibility,
+single-declaration conjunction of eq. `(W0)` (truncated natural-number cardinality
+`t = max(0, |M| - |O| - R)` written `M.card - O.card - R` in `ℕ`, divisibility,
 and logarithmic inequality), part `(a)`, and analytic tail part `(b)`. -/
 theorem lemmaW_complete {l k m R : ℕ} [NeZero l] {M S : Finset ℕ}
     (hl : 3 ≤ l) (hk : 2 ≤ k) (hm : k ^ l < m)
