@@ -1602,9 +1602,9 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "a29ca63a90621709a6f8849b597bf0a2ba75c486b2ed709cbbf51862b6b51a2c",
+      "source_sha256": "0324e2c3d0c23f0100143699fbe155f164c1736e57aa192a29ae130b475f42bf",
       "source_lines": 687,
-      "reader_sha256": "e393a3b8ca26d2f3e9fd2266741f40e79dc9f9ffdfed2b44ca6a2f25fe02c526",
+      "reader_sha256": "c208987f9da0d39ba65a532f8481f434c46ab453c93de12508a83ecc195509b1",
       "reader_lines": 687,
       "summary": "standalone reader metadata export"
     }

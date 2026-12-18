@@ -12,7 +12,7 @@ project:
     Proposition 7 depend explicitly on AtomicLiteratureHyp, bundling seven
     published analytic and Diophantine theorems not yet in Mathlib; Theorem 3
     and Corollary 4 retain the reduction interface (H1)–(H5) discharged by
-    Proposition 7; the remaining 13 compared statements—including the
+    Proposition 7; the remaining 14 compared statements—including the
     10,658-pair finite box, signed-combination packing, the sharp B_3 bound
     in (Z/4Z)^3, the Bajnok (2017) Theorem C.8 counterexample in Z/13Z, and
     Lemmas 15–17—are hypothesis-free. The square case l = 2 remains open. AI systems generated and
@@ -568,7 +568,7 @@ review:
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
   notes: >-
-    An automated statement-fidelity assessment mapped the 18 compared formal
+    An automated statement-fidelity assessment mapped the 19 compared formal
     Lean statements in Challenge.lean against their informal statements in the
     companion paper; the pinned
     ConsecutiveComposites/fidelity.json records the claim-mapping ledger, the
