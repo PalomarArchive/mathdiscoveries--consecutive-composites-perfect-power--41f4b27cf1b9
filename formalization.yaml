@@ -39,9 +39,9 @@ sources:
   - title: "Products of Consecutive Composite Integers as Perfect l-th Powers (l >= 3): Uniquely 4 * 6 * 8 * 9 = 12^3"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/consecutive-composites-perfect-power"
+    id: "https://doi.org/10.5281/zenodo.25371887"
     type: "paper"
-    location: "https://mathdiscoveries.org/results/consecutive-composites-perfect-power"
+    location: "https://doi.org/10.5281/zenodo.25371887"
     relationship: "formalizes"
     author_endorsement: "participated"
     note: >-
@@ -63,6 +63,7 @@ sources:
       19) remain open. AI systems
       generated and checked this work. No human mathematician has yet refereed
       the proof.
+      Companion page: https://mathdiscoveries.org/results/consecutive-composites-perfect-power.
   - title: "The product of consecutive integers is never a power"
     authors:
       - "P. Erdős"
