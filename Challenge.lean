@@ -38,13 +38,15 @@ Scope, stated plainly:
   (Erdős–Selfridge 1975 Thm 1, Bennett 2004 Thm 1.2, Saradha–Shorey one-omitted theorem,
   Saradha–Shorey 2008 Cor 2, Dusart 2010 Prop 6.8 & Thm 6.9, and explicit Brun–Titchmarsh quoted
   from Heath-Brown 2002 / Montgomery–Vaughan 1973).
-* **ZERO external compute certificates remain outside Lean:** all five Phase-5 computations
+* **ZERO external compute certificates remain outside Lean:** the selected proof bypasses
+  `IrreducibleComputeCertHyp` by replacing the five former Phase-5 external computations
   (`exact.c` on `6 ≤ k ≤ 23`, `geom.c` on `24 ≤ k ≤ 54`, `count_bound.py` on `55 ≤ k ≤ 99,999`,
   `size_bound.py` `l = 4` on `2,185 ≤ k ≤ 99,999`, and `size_bound.py` odd `l ≥ 5` on
-  `319 ≤ k ≤ 99,999`) as well as all original algebraic, combinatorial, prime-gap, and analytic
-  tail proofs are discharged in `Solution.lean` and `ConsecutiveComposites/*.lean` outside
-  `Challenge.lean` inside Lean 4's pure kernel (`0 sorry`, `0 native_decide`, standard axioms
-  only).
+  `319 ≤ k ≤ 99,999`) with finite kernel certificate ranges plus literature-dependent
+  analytic-tail exclusions above the finite cutoffs, together with all original algebraic,
+  combinatorial, and prime-gap proofs in `Solution.lean` and `ConsecutiveComposites/*.lean`
+  outside `Challenge.lean` inside Lean 4's pure kernel (`0 sorry`, `0 native_decide`, standard
+  axioms only).
 * `theorem5_unique_composite_power_from_phase45` and `theorem5_interval_endpoints_from_phase45`
   retain the earlier conditional reduction interface parameterized by `Phase45BaseHyp` (which is
   now itself proved from `AtomicLiteratureHyp` via `phase45BaseHyp_of_literature`).
